@@ -17,6 +17,14 @@ Context for Claude Code sessions in this fork. Read `ROADMAP.md` first: it holds
 - When the owner sends new items, add them to `ROADMAP.md` in the right milestone.
 - If a file can't be updated because it's open or locked, say so clearly up front instead of silently skipping it.
 
+## Platform independence (required for new features)
+
+A Windows version is planned (Milestone 4, likely with Tauri), so new features must stay platform-independent:
+
+- Feature code (links between documents, back navigation, mind map) must not call Capacitor plugins, Android APIs or `android/` code directly.
+- Route file access, opening documents and opening external links through a small platform layer with a typed interface. Only that layer may contain Capacitor/Android-specific code; a Windows implementation will be added later.
+- When existing code mixes features with Android calls, it's fine to leave it as is, but new or touched feature code goes through the platform layer.
+
 ## Project structure
 
 - Web app (Vue 3 + TypeScript, Vite) wrapped as an Android app with Capacitor 8.

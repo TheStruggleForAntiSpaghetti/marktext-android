@@ -28,6 +28,22 @@ Goal: show the current document as a mind map, generated from the Markdown text.
 
 Goal: edit in the mind map (add, rename, move, delete nodes) and write the changes back to the Markdown without loss.
 
+## Milestone 4 – Windows version
+
+Goal: the same app, with the same features, on Windows.
+
+- App shell: [Tauri](https://tauri.app/) (preferred: small, uses Windows' built-in WebView2) or Electron. Capacitor doesn't target Windows.
+- Write the Windows implementation of the platform layer: open and save through normal file dialogs and folders.
+- Google Drive on Windows: use the Google Drive for desktop folder, so relative links such as `notes.md` resolve as plain file paths. No Drive login inside the app needed.
+- Reused unchanged: editor, toolbar, themes, settings, links and back navigation, mind map.
+
+## Platform independence (applies to all milestones)
+
+New features must not depend on Android directly, so Milestone 4 only needs a Windows platform layer instead of reworking features.
+
+- Feature code (links, back navigation, mind map) uses a small platform layer for file access, opening documents and external links.
+- Only the platform layer may call Capacitor or Android-specific APIs.
+
 ## Mind map conventions
 
 Decided early, so documents written now open cleanly in the mind map later.
